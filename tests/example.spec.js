@@ -24,6 +24,22 @@ test('Project navigation link scrolls to Projects section', async ({ page }) => 
   await expect(page.locator('#projects')).toBeInViewport();
 });
 
+test('Experience navigation link scrolls to Experience section', async ({ page }) => {
+  await page.goto('https://sanaanas.github.io/sana-cv/');
+  
+  await page.getByRole('link', { name: 'Experience' }).first().click();
+
+  await expect(page.locator('#experience')).toBeInViewport();
+});
+
+test('Contact navigation link scrolls to Contact section', async ({ page }) => {
+  await page.goto('https://sanaanas.github.io/sana-cv/');
+  
+  await page.getByRole('link', { name: 'Contact' }).first().click();
+  
+  await expect(page.locator('#contact')).toBeInViewport();
+});
+
 test('mobile nav toggle opens menu', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   
@@ -68,3 +84,12 @@ test('Email link has correct href', async ({ page }) => {
   // your steps here
   await expect(page.getByRole('link', { name: 'sana.nawaz321@gmail.com' })).toHaveAttribute('href', 'mailto:sana.nawaz321@gmail.com');
 });
+
+test('Get in touch button scrolls to contact section', async ({ page }) => {
+  await page.goto('https://sanaanas.github.io/sana-cv/');
+  
+  await page.getByRole('link', { name: 'Get in touch' }).first().click();
+
+  await expect(page.locator('#contact')).toBeInViewport();
+});
+
